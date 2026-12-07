@@ -1,36 +1,190 @@
 <!DOCTYPE html>
-<html Lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport"
-        content="width=device-width,initial-scale=1.0">
-        <title>Glacier Bobbin</title>
-        <link rel="stylesheet"href="style.css">
-    </head>
-    <body>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071b3a">
+    <title>Glacier Bobbin — The Frozen Puzzle Adventure</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="script.js"></script>
+</head>
+<body>
+    <main id="app">
+        <section id="menuScreen" class="screen menu-screen" aria-labelledby="menuTitle">
+            <div class="snowflake snowflake-one" aria-hidden="true">❄</div>
+            <div class="snowflake snowflake-two" aria-hidden="true">❅</div>
+            <div class="menu-card">
+                <p class="eyebrow">A FROZEN PUZZLE ADVENTURE</p>
+                <h1 id="menuTitle">GLACIER <span>BOBBIN</span></h1>
+                <div class="menu-mascot" aria-hidden="true">🐧</div>
+                <p class="menu-copy">Brave the crevasse. Thread a way home.</p>
+                <div class="menu-buttons">
+                    <button id="startBtn" class="button button-primary" type="button">Start game <span aria-hidden="true">→</span></button>
+                    <button id="instructionsBtn" class="button button-secondary" type="button">How to play</button>
+                    <button id="settingsBtn" class="button button-secondary" type="button">Settings</button>
+                </div>
+                <p class="footer-text">EXPLORE <span>•</span> CONNECT <span>•</span> CONQUER</p>
+            </div>
+        </section>
 
-    <main class="main-menu">
+        <section id="levelSelectScreen" class="screen sub-screen level-select-screen" aria-labelledby="levelSelectTitle" hidden>
+            <div class="panel level-select-panel">
+                <p class="eyebrow">CHOOSE YOUR CROSSING</p>
+                <h2 id="levelSelectTitle">Select a level</h2>
+                <p class="panel-intro">Complete each bridge to unlock the next trail.</p>
+                <p id="levelSelectBestScore" class="best-score">PERSONAL BEST: 0</p>
+                <div id="levelCards" class="level-cards"></div>
+                <div class="level-select-actions">
+                    <button id="levelSelectTutorialBtn" class="button button-secondary" type="button">Interactive tutorial</button>
+                    <button id="levelSelectBackBtn" class="button button-primary" type="button">Back to menu</button>
+                </div>
+            </div>
+        </section>
 
-        <div class="snowflakes">❄ ❅ ❄ ❅ ❄</div>
+        <section id="tutorialScreen" class="screen sub-screen" aria-labelledby="tutorialTitle" hidden>
+            <div class="panel tutorial-panel">
+                <p class="eyebrow">PIP'S FIELD LESSON</p>
+                <div class="tutorial-mascot" aria-hidden="true">🐧</div>
+                <h2 id="tutorialTitle">Crossing school</h2>
+                <p id="tutorialStepIndicator" class="tutorial-step-indicator">Step 1 of 6</p>
+                <h3 id="tutorialStepTitle">Pick a bobbin</h3>
+                <p id="tutorialStepText" class="panel-intro"></p>
+                <div class="tutorial-progress" aria-hidden="true"><span id="tutorialProgress"></span></div>
+                <div class="tutorial-actions">
+                    <button id="tutorialBackBtn" class="button button-secondary" type="button">Back</button>
+                    <button id="tutorialSkipBtn" class="button button-secondary" type="button">Skip</button>
+                    <button id="tutorialNextBtn" class="button button-primary" type="button">Next</button>
+                </div>
+            </div>
+        </section>
 
-        <div class="game-title">
-            <h1>GLACIER BOBBIN</h1>
-            <p>THE FROZEN PUZZLE ADVENTURE</p>
-        </div>
+        <section id="instructionsScreen" class="screen sub-screen" aria-labelledby="instructionsTitle" hidden>
+            <div class="panel">
+                <p class="eyebrow">YOUR FIELD GUIDE</p>
+                <h2 id="instructionsTitle">How to play</h2>
+                <p class="panel-intro">Help Pip cross each frozen crevasse by linking the bobbins into one stable bridge.</p>
+                <ol class="rules-list">
+                    <li><span class="rule-icon">＋ / −</span><span><strong>Pair opposite poles.</strong> Every thread must join a blue bobbin to an amber bobbin.</span></li>
+                    <li><span class="rule-icon">↔</span><span><strong>Build one strong route.</strong> Connect the west cliff to the east cliff through every glowing support bobbin.</span></li>
+                    <li><span class="rule-icon">〰</span><span><strong>Watch your spool.</strong> Longer threads use more spool units. Crossed threads are too unstable to hold.</span></li>
+                </ol>
+                <p class="how-controls"><strong>To connect:</strong> tap/click one bobbin, then another — or drag from one to the other. Select a connected line to remove it.</p>
+                <button id="tutorialLaunchBtn" class="button button-secondary" type="button">Try the interactive tutorial</button>
+                <button id="instructionsBackBtn" class="button button-primary" type="button">Back to menu</button>
+            </div>
+        </section>
 
-        <div class="mascot">
-            🐧
-        </div>
+        <section id="settingsScreen" class="screen sub-screen" aria-labelledby="settingsTitle" hidden>
+            <div class="panel settings-panel">
+                <p class="eyebrow">MAKE YOURSELF AT HOME</p>
+                <h2 id="settingsTitle">Settings</h2>
+                <label class="setting-row" for="soundEnabled">
+                    <span><strong>Sound effects</strong><small>Connection, button and achievement sounds.</small></span>
+                    <input id="soundEnabled" type="checkbox">
+                </label>
+                <label class="setting-row" for="musicEnabled">
+                    <span><strong>Background music</strong><small>A quiet, generated alpine ambience.</small></span>
+                    <input id="musicEnabled" type="checkbox">
+                </label>
+                <label class="setting-row" for="animationsEnabled">
+                    <span><strong>Animations</strong><small>Snowfall, thread and celebration effects.</small></span>
+                    <input id="animationsEnabled" type="checkbox">
+                </label>
+                <button id="resetProgressBtn" class="button button-secondary" type="button">Reset saved progress</button>
+                <button id="settingsBackBtn" class="button button-primary" type="button">Back to menu</button>
+            </div>
+        </section>
 
-        <div class="menu-buttons">
-            <button id="startBtn">START GAME</button>
-            <button id="instructionsBtn">HOW TO PLAY</button>
-            <button id="settingsBtn">SETTINGS</button>
-        </div>
+        <section id="gameScreen" class="screen game-screen" aria-label="Puzzle game" hidden>
+            <header class="game-header">
+                <a class="brand-mark" href="#" id="homeBtn" aria-label="Return to main menu"><span aria-hidden="true">🐧</span> GLACIER BOBBIN</a>
+                <div class="game-stats" aria-live="polite">
+                    <div class="stat"><span class="stat-label">LEVEL</span><strong id="levelValue">1 / 3</strong></div>
+                    <div class="stat spool-stat">
+                        <span class="stat-label">SPOOL</span>
+                        <strong id="spoolValue">7</strong>
+                        <span class="stat-unit">units</span>
+                        <span id="spoolTrack" class="spool-track" role="progressbar" aria-label="Remaining thread spool" aria-valuemin="0" aria-valuemax="7" aria-valuenow="7"><span id="spoolMeter"></span></span>
+                    </div>
+                    <div class="stat"><span class="stat-label">SCORE</span><strong id="scoreValue">0</strong></div>
+                </div>
+                <div class="header-actions">
+                    <button id="pauseBtn" class="icon-button" type="button" aria-label="Pause game" title="Pause game">Ⅱ</button>
+                    <button id="restartBtn" class="icon-button" type="button" aria-label="Restart level" title="Restart level">↻</button>
+                </div>
+            </header>
 
-        <p class="footer-text">Explore • Connect • Conquer</p>
+            <div class="game-tools" aria-label="Puzzle tools">
+                <button id="undoBtn" class="tool-button" type="button" aria-label="Undo last thread" title="Undo last thread" disabled>↶ <span>UNDO</span></button>
+                <button id="hintBtn" class="tool-button" type="button" aria-label="Show a hint" title="Show a hint">✦ <span>HINT</span></button>
+            </div>
 
+            <div class="level-heading">
+                <div>
+                    <p class="eyebrow">THE ICE IS MOVING</p>
+                    <h2 id="levelTitle">The First Crack</h2>
+                </div>
+                <p id="levelHint" class="level-hint">Link each glowing bobbin to steady the bridge.</p>
+            </div>
+
+            <div class="board-shell">
+                <svg id="gameBoard" class="game-board" viewBox="0 0 1000 620" role="application" aria-label="Puzzle board. Select two opposite-polarity bobbins to connect them." preserveAspectRatio="xMidYMid meet"></svg>
+                <div class="board-caption"><span><i class="legend-dot legend-blue"></i> NORTH / +</span><span><i class="legend-dot legend-amber"></i> SOUTH / −</span><span>✦ REQUIRED SUPPORT</span></div>
+            </div>
+            <div id="gameStatus" class="game-status" role="status" aria-live="polite">Choose a glowing bobbin to begin a connection.</div>
+        </section>
+
+        <section id="pauseScreen" class="screen overlay-screen" aria-labelledby="pauseTitle" hidden>
+            <div class="panel pause-panel">
+                <div class="completion-mascot" aria-hidden="true">🐧</div>
+                <p class="eyebrow">TAKE A BREATHER</p>
+                <h2 id="pauseTitle">Game paused</h2>
+                <div class="pause-actions">
+                    <button id="resumeBtn" class="button button-primary" type="button">Resume</button>
+                    <button id="pauseRestartBtn" class="button button-secondary" type="button">Restart level</button>
+                    <button id="pauseHowToBtn" class="button button-secondary" type="button">How to play</button>
+                    <button id="pauseMenuBtn" class="button button-secondary" type="button">Main menu</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="completionScreen" class="screen overlay-screen" aria-labelledby="completionTitle" hidden>
+            <div class="completion-card">
+                <div class="completion-mascot" aria-hidden="true">🐧</div>
+                <p class="eyebrow">BRIDGE SECURED</p>
+                <h2 id="completionTitle">Across the crevasse!</h2>
+                <p id="completionMessage" class="panel-intro">Your threads held strong.</p>
+                <div class="level-score"><span>LEVEL SCORE</span><strong id="levelScoreValue">0</strong></div>
+                <div id="completionStars" class="star-rating" role="img" aria-label="0 stars earned"></div>
+                <div class="completion-actions">
+                    <button id="completionRestartBtn" class="button button-secondary" type="button">Replay level</button>
+                    <button id="nextLevelBtn" class="button button-primary" type="button">Next level <span aria-hidden="true">→</span></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="victoryScreen" class="screen victory-screen" aria-labelledby="victoryTitle" hidden>
+            <div class="victory-card">
+                <div class="victory-sparkles" aria-hidden="true">✦　❄　✧</div>
+                <p class="eyebrow">GRAND VICTORY</p>
+                <div class="victory-mascot" aria-hidden="true">🐧</div>
+                <h2 id="victoryTitle">CONGRATULATIONS, <span>GLACIER EXPLORER!</span></h2>
+                <p class="victory-message">You've conquered the frozen crevasse and secured every bridge!</p>
+                <div class="victory-stats" aria-label="Final results">
+                    <div class="victory-stat"><span>LEVELS COMPLETED</span><strong id="victoryLevels">3 / 3</strong></div>
+                    <div class="victory-stat"><span>TOTAL SCORE</span><strong id="victoryScore">0</strong></div>
+                    <div class="victory-stat"><span>TOTAL STARS</span><strong id="victoryStars">0 / 9</strong></div>
+                    <div class="victory-stat"><span>TOTAL SPOOL USED</span><strong id="victorySpoolUsed">0 units</strong></div>
+                </div>
+                <div class="victory-achievements"><span>BADGES EARNED</span><div id="victoryAchievements"></div></div>
+                <div class="victory-actions">
+                    <button id="playAgainBtn" class="button button-primary" type="button">PLAY AGAIN <span aria-hidden="true">↻</span></button>
+                    <button id="mainMenuBtn" class="button button-secondary" type="button">MAIN MENU</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
     </main>
-
 </body>
 </html>
